@@ -1,0 +1,83 @@
+{
+  "timestamp": "20260120_022708",
+  "files": {
+    "table_csv": "experiments/plot_x0_ribbon_mc_eval_fixed_propensity_table_20260120_022708.csv",
+    "smoothed_table_csv": "experiments/plot_x0_ribbon_mc_eval_fixed_propensity_smoothed_table_20260120_022708.csv",
+    "plot_png": "experiments/plot_x0_ribbon_mc_eval_fixed_propensity_20260120_022708.png",
+    "artifacts_pkl": "experiments/plot_x0_ribbon_mc_eval_fixed_propensity_artifacts_20260120_022708.pkl",
+    "width_table_csv": "experiments/plot_x0_ribbon_mc_eval_fixed_propensity_width_by_propensity_20260120_022708.csv",
+    "width_mean_png": "experiments/plot_x0_ribbon_mc_eval_fixed_propensity_width_mean_ci_smooth_20260120_022708.png",
+    "width_plot_pngs": [
+      "experiments/plot_x0_ribbon_mc_eval_fixed_propensity_width_mean_ci_smooth_20260120_022708.png",
+      "experiments/plot_x0_ribbon_mc_eval_fixed_propensity_width_mean_ci_raw_20260120_022708.png",
+      "experiments/plot_x0_ribbon_mc_eval_fixed_propensity_width_mean_noci_smooth_20260120_022708.png",
+      "experiments/plot_x0_ribbon_mc_eval_fixed_propensity_width_mean_noci_raw_20260120_022708.png",
+      "experiments/plot_x0_ribbon_mc_eval_fixed_propensity_width_median_ci_smooth_20260120_022708.png",
+      "experiments/plot_x0_ribbon_mc_eval_fixed_propensity_width_median_ci_raw_20260120_022708.png",
+      "experiments/plot_x0_ribbon_mc_eval_fixed_propensity_width_median_noci_smooth_20260120_022708.png",
+      "experiments/plot_x0_ribbon_mc_eval_fixed_propensity_width_median_noci_raw_20260120_022708.png"
+    ],
+    "coverage_plot_pngs": [
+      "experiments/plot_x0_ribbon_mc_eval_fixed_propensity_coverage_mean_smooth_20260120_022708.png",
+      "experiments/plot_x0_ribbon_mc_eval_fixed_propensity_coverage_mean_raw_20260120_022708.png",
+      "experiments/plot_x0_ribbon_mc_eval_fixed_propensity_coverage_median_smooth_20260120_022708.png",
+      "experiments/plot_x0_ribbon_mc_eval_fixed_propensity_coverage_median_raw_20260120_022708.png"
+    ]
+  },
+  "args": {
+    "m": 100,
+    "base_seed": 190602,
+    "n": 10000,
+    "d": 5,
+    "divergence": "tight_kth",
+    "structural_type": "probit_sine",
+    "stat": "mean",
+    "eval_axis": "propensity",
+    "min_valid_rate": 1.0,
+    "unique_save": true,
+    "outdir": "experiments",
+    "xgb_n_jobs": -1,
+    "num_epochs": 1000,
+    "n_folds": 2,
+    "eps_propensity": 0.001,
+    "torch_threads": 0,
+    "device": "cpu",
+    "n_eval": 200,
+    "smooth_window": 5,
+    "noise_dist": "t3",
+    "smooth_method": "lowess",
+    "smooth_grid_n": 800,
+    "spline_k": 3,
+    "spline_s": -1.0,
+    "lowess_frac": 0.4,
+    "lowess_it": 1,
+    "plot_raw_points": false,
+    "width_ci": false,
+    "width_stat": "mean",
+    "early_stop_patience": 10,
+    "early_stop_min_delta": 0.0,
+    "early_stop_fraction": 0.2,
+    "kval": 3,
+    "timing": true,
+    "timing_detail": false
+  },
+  "n": 10000,
+  "d": 5,
+  "m": 100,
+  "divergences": [
+    "tight_kth"
+  ],
+  "structural_type": "probit_sine",
+  "stat": "mean",
+  "min_valid_rate": 1.0,
+  "eval_axis": "propensity",
+  "selected_counts": {
+    "tight_kth": 192
+  },
+  "smooth_method": "lowess",
+  "smooth_grid_n": 800,
+  "spline_k": 3,
+  "spline_s": -1.0,
+  "lowess_frac": 0.4,
+  "lowess_it": 1
+}

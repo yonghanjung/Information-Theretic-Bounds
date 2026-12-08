@@ -1,0 +1,139 @@
+{
+  "archive_rerun_python": {
+    "machine": "arm64",
+    "numpy": "2.4.6",
+    "python": "3.12.12",
+    "torch": "2.12.0",
+    "xgboost": "2.1.4"
+  },
+  "cate": {
+    "bootstrap": 50,
+    "case_count": 250,
+    "coverage_scope": {
+      "calibration": "one shared pairs bootstrap and Gaussian maximum across 20 signed endpoint coordinates at each query",
+      "inferential_scope": "individual fixed queries; empirical figures do not establish global argmin or the asymptotic CDF conditions",
+      "metric": "fraction of prespecified held-out quantities contained",
+      "nominal_pointwise": 0.95,
+      "outcome": "phi(y)=y; outcomes unbounded in several simulations and released cohorts"
+    },
+    "datasets": [
+      {
+        "display_name": "Bernoulli SCM",
+        "id": "bounded_bernoulli",
+        "queries": 200,
+        "reference_type": "analytic",
+        "width_units": "risk difference"
+      },
+      {
+        "display_name": "Probit-sine SCM",
+        "id": "probit_sine",
+        "queries": 200,
+        "reference_type": "analytic",
+        "width_units": "outcome units"
+      },
+      {
+        "display_name": "IHDP",
+        "id": "ihdp_official",
+        "queries": 75,
+        "reference_type": "benchmark_surface",
+        "width_units": "outcome units"
+      },
+      {
+        "display_name": "ACIC 2016",
+        "id": "acic2016",
+        "queries": 200,
+        "reference_type": "benchmark_surface",
+        "width_units": "outcome units"
+      },
+      {
+        "display_name": "CSuite Backdoor",
+        "id": "csuite_backdoor",
+        "queries": 200,
+        "reference_type": "analytic",
+        "width_units": "outcome units"
+      },
+      {
+        "display_name": "CSuite Weak Arrows",
+        "id": "csuite_weak",
+        "queries": 200,
+        "reference_type": "analytic",
+        "width_units": "outcome units"
+      },
+      {
+        "display_name": "CSuite Mixed Confounding",
+        "id": "csuite_mixed",
+        "queries": 200,
+        "reference_type": "analytic",
+        "width_units": "outcome units"
+      },
+      {
+        "display_name": "Twins",
+        "id": "twins_strata",
+        "queries": 3,
+        "reference_type": "empirical_stratum",
+        "width_units": "mortality risk difference"
+      },
+      {
+        "display_name": "IncomeSCM",
+        "id": "income_strata",
+        "queries": 3,
+        "reference_type": "empirical_stratum",
+        "width_units": "10,000 USD"
+      },
+      {
+        "display_name": "NEWS",
+        "id": "news",
+        "queries": 200,
+        "reference_type": "benchmark_surface",
+        "width_units": "outcome units"
+      }
+    ],
+    "eligibility": {
+      "ACIC2016": "25 splits over 10 released worlds; disjoint training/queries within each split.",
+      "ACIC2017": "Official generator is public (vdorie/aciccomp/2017). A ready labeled dataset and R interpreter were unavailable in this execution environment.",
+      "CausalBench+": "Public task listings examined; catalog primarily graph/discovery, no verified compatible direct pointwise CATE oracle identified. Package requires registration.",
+      "IHDP": "25 distinct official simulation worlds; 500 of 672 official training rows plus the corresponding 75 official test rows.",
+      "RealCause": "Precomputed samples store realized potential outcomes; oracle conditional means would require a suitable generator or a separate reference-estimation protocol."
+    },
+    "mc": 4096,
+    "num_queries": 37025,
+    "query_rows": 444300,
+    "standalone_cate_caption": "Held-out conditional average treatment effect (CATE) intervals from unadjusted and jointly adjusted intersections of five divergences. Each interval subtracts the control-arm interval from the treated-arm interval. The adjusted method applies Section 5.1 margins jointly across both arms, using 50 bootstrap refits and 4,096 Gaussian draws per replicate. Coverage counts all evaluation quantities. The 95% guide applies to known CATE. Twins and IncomeSCM use held-out empirical stratum mean contrasts. Width ratios use only queries with finite intervals from both methods.",
+    "status": "complete",
+    "summary_rows": 120
+  },
+  "outputs_sha256": {
+    "cate-summary.csv": "0a9020748cc545f6dacfaaa738c03377f198c1df75913e84fcad2ae1546d1f52",
+    "paired-summary.csv": "c63226cb0eef4e9e295eb79602fe127081e31ead483bc0d7e589e28f46ca29e4"
+  },
+  "paired": {
+    "bootstrap": 50,
+    "expected_refits": 10000,
+    "expected_sample_cases": 200,
+    "gaussian_draws": 4096,
+    "result_rows": 6300,
+    "scope": {
+      "coverage": "Fraction of all 200 targets contained. Missing and empty do not cover; real-line fallback covers finite targets. This is empirical pointwise coverage at fixed queries.",
+      "finite_width": "Mean width on ordered finite intervals. Matched width uses the same finite valid rows for both methods.",
+      "gaussian_query_noise": "Both use the same original held-out perturbations and query noise law. v4 reserves every canonical query slot so an old solver failure cannot alter later v4 refits.",
+      "individual_adjustment": "Adjusted using the same common critical value. Undefined if family calibration fails.",
+      "legacy_intersection": "Archive rank-one with its original missing/crossed-pair handling.",
+      "query_points": 200,
+      "timing": "Single-thread wall/CPU, shared propensity included once per stand-alone method. All B refits counted even when the estimator could short-circuit to its fallback. Adjusted f results share family calibration cost.",
+      "unconditional_width": "Empty has width zero; any unbounded interval yields infinity unless some intervals are undefined, which leaves unconditional width undefined.",
+      "v4_raw_intersection": "max lower/min upper; all five divergences required.",
+      "whole_line": "The calibrated intersection returns the real line on an undefined fit or zero bootstrap scale."
+    },
+    "status": "complete"
+  },
+  "paper": {
+    "evaluation_points": 200,
+    "plot_pdf_sha256": "3f8c862e153809cd1055fec2fc1479a653b205b095713d444669a5583a45c5ff",
+    "replicates": 25
+  },
+  "reference_methods": {
+    "empirical_stratum": "Held-out empirical paired-outcome mean contrast by stratum",
+    "known_cate": "Analytic conditional mean or released noise-free semi-synthetic mean difference"
+  },
+  "solver_sha256": "b585b011240cca13f391ec450907d07cae7c1e2f3e26e2a85bdd8e3d735cc0aa"
+}

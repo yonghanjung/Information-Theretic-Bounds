@@ -2,11 +2,11 @@
 
 [Paper](https://arxiv.org/abs/2601.17160) | [GitHub](https://github.com/yonghanjung/Information-Theretic-Bounds) | [HF Demo](https://huggingface.co/spaces/yonghanjung/itbound-demo) | [PyPI](https://pypi.org/project/itbound/) | [Docs](docs/quickstart.md) | [Citation](CITATION.cff) | [Quickstart](#one-command-quickstart)
 
-Compute valid lower and upper causal bounds under unmeasured confounding when point identification is not credible.
+Compute causal intervals under unmeasured confounding.
 
-Point causal effects usually require strong assumptions such as no hidden confounding, valid instruments, or other auxiliary structure. When those assumptions are not credible, `itbound` returns causal intervals instead of fragile point estimates, without forcing bounded outcomes or sensitivity-parameter workflows.
+The propensity score determines an f-divergence radius between observational and interventional outcome laws. The radius gives an outer interval for an interventional expectation of an essentially bounded outcome function under the conditions in the paper. The exponential-family result covers some unbounded targets under its stated conditions.
 
-![IHDP ribbon example](https://raw.githubusercontent.com/yonghanjung/Information-Theretic-Bounds/main/docs/latex/figures/ribbon_ihdp.png)
+![Fitted intervals for the treated-arm conditional mean in the synthetic and IHDP experiments](https://raw.githubusercontent.com/yonghanjung/Information-Theretic-Bounds/main/docs/media/arxiv-v4-fitted-intervals.png)
 
 ## Why it matters
 - Point identification is powerful, but brittle when its assumptions are not believable.
@@ -40,28 +40,24 @@ Outputs:
 - Reproducible figure-generation paths for the paper
 
 ## Main figure
-IHDP is one of the best-known personalized-effect benchmarks. In that setting, `itbound` tracks the true effect trend with lower and upper bounds even when outcomes are not restricted to `[0, 1]`, which is exactly where many older causal-bound workflows become uncomfortable or unusable.
+The first page shows fitted intervals for the conditional causal mean under treatment. The synthetic panel uses Student's t₃ outcome noise. The Infant Health and Development Program (IHDP) panel displays the reference mean and interval for each evaluation unit. The second page compares penalized width and upper-endpoint root mean squared error for debiased and non-debiased fits under Gaussian outcome noise. [Experiment figures](docs/media/itbound-arxiv-v4-figures.pdf)
 
 ## Reproduce paper
 Paper: [Data-Driven Information-Theoretic Causal Bounds under Unmeasured Confounding](https://arxiv.org/abs/2601.17160)
 
-Quick path:
+Render both figures from the bundled plot coordinates.
 
 ```bash
-itbound example --out /tmp/itbound_example.csv
-itbound quick --data /tmp/itbound_example.csv --treatment a --outcome y --covariates x1,x2 --outdir /tmp/itbound_quick
+python -m pip install '.[experiments]'
+itbound reproduce --outdir itbound-paper-figures
 ```
 
-Standard mode:
+The figures summarize 25 repetitions per condition. The render writes the two-page PDF and two PNGs. It uses the fitted results included in this checkout.
+
+Regenerate the experimental fits with the [arXiv v4 reproduction scripts](reproduction/arxiv_v4/README.md). They also support the separate two-arm conditional average treatment effect (CATE) validation. If you have the earlier arXiv experiment tables, pass their directory to the archival renderer.
 
 ```bash
-itbound standard --csv /tmp/itbound_example.csv --y-col y --a-col a --x-cols x1,x2 --outdir /tmp/itbound_standard --divergences KL,JS,Hellinger,TV,Chi2 --aggregation-mode paper_adaptive_k --html
-```
-
-Paper-figure dry run:
-
-```bash
-itbound reproduce --dry-run
+itbound reproduce --final-arxiv-dir path/to/previous/results --dry-run
 ```
 
 More detail:

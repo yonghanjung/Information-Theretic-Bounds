@@ -1,0 +1,12 @@
+{
+  "causal_bound.py": "8f21f4380065167a44b0f7a2f5a621c488558235cbbf479f60494ce41517f70a",
+  "data_generating.py": "dd21b631a28769d6e4998e23bf798f90c62e5ba8a44d8eb60b0322501c61a87b",
+  "divergences.py": "50e9dea3ab1638c311f7701e4c6586395dd2ffdcc0cb5bdb73db55d49b8f262e",
+  "plot_idhp_ribbon.py": "bae6a673cd7f006194a1ee0f39c3584e2ea16e1887c44f57197b7e5a9fa0c58a",
+  "plot_idhp_ribbon_summary_20260120_022728.json": "822a13ff032d32cdbce5188bda2fd3ea73f8aafeea19d6efe51c0d5b944fdbe9",
+  "plot_n.py": "c426f899425bf1472dd2a7955295b254ebf20bf8bff11a20c1a57c4fc22c56a3",
+  "plot_n_debiased_summary_20260120_022747.json": "816a5c2ea783342ad151f12754c1d39a3c143399a663b6d2175831975c422e99",
+  "plot_x0_ribbon_mc_eval_fixed.py": "7d4aa07038f05b9fb1aede7a016b4982a03ceec48074a5cb71ce766a24a9d685",
+  "plot_x0_ribbon_mc_eval_fixed_propensity_summary_20260120_022708.json": "2c7f55a2e81d84b67e4194b5eec1fe0a5cd627ba44eb75248d131fbd8ac4a2f0",
+  "utils.py": "d06e1ec2eb9c46ff2737120d6c19387021cef19f6e3955a0fde6588d616344bf"
+}

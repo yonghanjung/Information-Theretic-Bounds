@@ -38,6 +38,9 @@ itbound = "itbound.cli:main"
 [tool.setuptools]
 package-dir = {"" = "src"}
 
+[tool.setuptools.package-data]
+itbound = ["arxiv_v4_paper_points.json"]
+
 [tool.setuptools.packages.find]
 where = ["src"]
 include = ["fbound", "fbound.*", "itbound", "itbound.*"]

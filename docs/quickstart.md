@@ -5,7 +5,8 @@ This page gives a 10-minute success path for new users.
 Important:
 - `quick` is an opt-in wrapper around `itbound.fit(...)`.
 - Default behavior remains paper-equivalent (`mode=paper-default`).
-- The config-based workflow (`itbound run --config ...`) is still the canonical paper workflow.
+- The config-based workflow (`itbound run --config ...`) fits bounds on user-supplied data.
+- `itbound reproduce` renders the paper figures from bundled plot coordinates. The [experiment scripts](../reproduction/arxiv_v4/README.md) regenerate the fits and evaluate the CATE intervals.
 
 ## 1) CLI quick path
 

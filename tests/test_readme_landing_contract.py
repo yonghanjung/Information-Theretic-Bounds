@@ -29,11 +29,8 @@ def test_readme_top_fold_has_launch_contract():
         "itbound quick --data /tmp/itbound_example.csv --treatment a --outcome y --covariates x1,x2 --outdir /tmp/itbound_quick"
         in top
     )
-    assert "ribbon_ihdp.png" in top
-    assert (
-        "Compute valid lower and upper causal bounds under unmeasured confounding when point identification is not credible."
-        in top
-    )
+    assert "arxiv-v4-fitted-intervals.png" in top
+    assert "essentially bounded outcome function" in top
     assert "### Who is this for?" in readme
 
     positions = _heading_positions(
