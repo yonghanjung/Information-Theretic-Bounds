@@ -2,20 +2,20 @@
 
 This page explains endpoint aggregation across multiple divergences.
 
-When you run with multiple divergences (for example `KL,JS,Hellinger,TV,Chi2`), `itbound` aggregates row-wise lower/upper candidates into one interval per row.
+When you run with multiple divergences (for example `KL,JS,Hellinger,TV,Chi2`), `itbound` aggregates row-wise lower/upper candidates into one interval per row. The [arXiv v4 experiment scripts](../reproduction/arxiv_v4/README.md) specify the unadjusted intersection used in the paper figures and the joint adjustment used in the two-arm evaluation.
 
 ## Modes
 
 ### `paper_adaptive_k` (default)
 - Starts from strict endpoint candidates (`k=1`) and increases `k` until it finds a feasible interval (`lower <= upper`).
-- Matches the current paper-default endpoint adaptation behavior in this standard wrapper.
+- This is the compatibility default for the standard wrapper.
 
 ### `fixed_k_endpoint`
 - Uses exactly the requested `k` (`--fixed-k`).
 - If either side has fewer than `k` valid candidates, that row becomes invalid.
 
 ### `tight_kth`
-- Uses experiment-style `tight_kth` order-statistics aggregation:
+- Uses the legacy `tight_kth` order-statistic aggregation:
   - `lower = k`-th smallest lower candidate
   - `upper = k`-th largest upper candidate
   - starts from a large `k` and relaxes down until feasible.

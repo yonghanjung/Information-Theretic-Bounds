@@ -14,38 +14,42 @@ def _heading_positions(text: str, headings: list[str]) -> list[int]:
     return positions
 
 
-def test_readme_top_fold_has_launch_contract():
+def test_readme_leads_with_the_v4_experiments():
     root = _repo_root()
     readme = (root / "README.md").read_text(encoding="utf-8")
-    top = "\n".join(readme.splitlines()[:40])
+    top = "\n".join(readme.splitlines()[:16])
 
-    assert "# itbound: Causal Bounds Without Strong Identification Assumptions" in readme
+    assert "# ITBound" in top
     assert "https://arxiv.org/abs/2601.17160" in top
-    assert "https://github.com/yonghanjung/Information-Theretic-Bounds" in top
-    assert "https://huggingface.co/spaces/yonghanjung/itbound-demo" in top
-    assert "python -m pip install itbound" in top
-    assert "itbound example --out /tmp/itbound_example.csv" in top
-    assert (
-        "itbound quick --data /tmp/itbound_example.csv --treatment a --outcome y --covariates x1,x2 --outdir /tmp/itbound_quick"
-        in top
-    )
-    assert "arxiv-v4-fitted-intervals.png" in top
     assert "essentially bounded outcome function" in top
-    assert "### Who is this for?" in readme
+    assert "arxiv-v4-fitted-intervals.png" in top
+    assert "arxiv-v4-sample-size.png" in readme
+    assert "(reproduction/arxiv_v4/results/cate-summary.csv)" in readme
+    assert "(reproduction/arxiv_v4/README.md)" in readme
 
     positions = _heading_positions(
         readme,
         [
-            "## Why it matters",
-            "## One-command quickstart",
-            "## What you get",
-            "## Main figure",
-            "## Reproduce paper",
+            "## Experiments for the v4 revision",
+            "### Fitted intervals",
+            "### Debiasing and sample size",
+            "### Two-arm evaluation",
+            "## Reproduce the v4 experiments",
+            "## Use the released package",
             "## Citation",
-            "## Links",
         ],
     )
     assert positions == sorted(positions)
+    reproduction = readme[positions[4] : positions[5]]
+    assert "python -m pip install '.[experiments]'" in reproduction
+    assert "itbound reproduce --outdir itbound-paper-figures" in reproduction
+    quickstart = readme[positions[5] : positions[6]]
+    assert "python -m pip install itbound" in quickstart
+    assert "itbound example --out /tmp/itbound_example.csv" in quickstart
+    assert (
+        "itbound quick --data /tmp/itbound_example.csv --treatment a --outcome y --covariates x1,x2 --outdir /tmp/itbound_quick"
+        in quickstart
+    )
 
 
 def test_citation_metadata_matches_paper_source_of_truth():
