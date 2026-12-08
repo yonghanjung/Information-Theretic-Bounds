@@ -1,0 +1,116 @@
+[
+  {
+    "dataset": "ihdp_official",
+    "path": "ihdp_npci_1-100.test.npz",
+    "sha256": "a70a8acbcc4e8deb677cc9bf9e9dabeb17caaa37cdbb1d7ba06be7ffb929c41c",
+    "url": "https://www.fredjo.com/files/ihdp_npci_1-100.test.npz"
+  },
+  {
+    "dataset": "ihdp_official",
+    "path": "ihdp_npci_1-100.train.npz",
+    "sha256": "750697c71b4f8d7a3aafff771b56a4ac4cd83ec649bf69afb04f8a5aee41a240",
+    "url": "https://www.fredjo.com/files/ihdp_npci_1-100.train.npz"
+  },
+  {
+    "dataset": "acic2016",
+    "path": "acic2016/x.csv",
+    "sha256": "0d6387ad45d23e54b11cbf967248fb68ad5e578db80d193208b8b4c98b1ed0c1",
+    "url": "https://raw.githubusercontent.com/IBM/causallib/master/causallib/datasets/data/acic_challenge_2016/x.csv"
+  },
+  {
+    "dataset": "acic2016",
+    "path": "acic2016/zymu_1.csv",
+    "sha256": "002fad96bb55d54edec08a0af46ef4f8ad69e0cfe6294ab48f351f22976a6e76",
+    "url": "https://raw.githubusercontent.com/IBM/causallib/master/causallib/datasets/data/acic_challenge_2016/zymu_1.csv"
+  },
+  {
+    "dataset": "acic2016",
+    "path": "acic2016/zymu_2.csv",
+    "sha256": "bc3a03bb461bb1629add09c01dfc77053cf36e8faf8e48a7645b35ddb4005d1c",
+    "url": "https://raw.githubusercontent.com/IBM/causallib/master/causallib/datasets/data/acic_challenge_2016/zymu_2.csv"
+  },
+  {
+    "dataset": "acic2016",
+    "path": "acic2016/zymu_3.csv",
+    "sha256": "8090562d3fcf5a3b02ff5493592a2880b95b106e1c12e2c3a6e6c28ae8468ff6",
+    "url": "https://raw.githubusercontent.com/IBM/causallib/master/causallib/datasets/data/acic_challenge_2016/zymu_3.csv"
+  },
+  {
+    "dataset": "acic2016",
+    "path": "acic2016/zymu_4.csv",
+    "sha256": "61b405c545a451b7e2ce31614150834f94aa4b27069e2755876ed6e11cfee5fd",
+    "url": "https://raw.githubusercontent.com/IBM/causallib/master/causallib/datasets/data/acic_challenge_2016/zymu_4.csv"
+  },
+  {
+    "dataset": "acic2016",
+    "path": "acic2016/zymu_5.csv",
+    "sha256": "e350ac76d0b8e83f45f7f04a4b76b9a32a0d53098452075617e61ce62ad0463a",
+    "url": "https://raw.githubusercontent.com/IBM/causallib/master/causallib/datasets/data/acic_challenge_2016/zymu_5.csv"
+  },
+  {
+    "dataset": "acic2016",
+    "path": "acic2016/zymu_6.csv",
+    "sha256": "a059950f0b51056660364eca14524a3d3254f93c608d8a1df9240c2c4179a7b5",
+    "url": "https://raw.githubusercontent.com/IBM/causallib/master/causallib/datasets/data/acic_challenge_2016/zymu_6.csv"
+  },
+  {
+    "dataset": "acic2016",
+    "path": "acic2016/zymu_7.csv",
+    "sha256": "ac102c3f34680ff901c30fb95985297eea0f20efaf02108f287ceec60b6a2a1f",
+    "url": "https://raw.githubusercontent.com/IBM/causallib/master/causallib/datasets/data/acic_challenge_2016/zymu_7.csv"
+  },
+  {
+    "dataset": "acic2016",
+    "path": "acic2016/zymu_8.csv",
+    "sha256": "bbcde6ad666640adcd39fd50cab00865d22b5c463ce9db6d0940d8eccd5afcf3",
+    "url": "https://raw.githubusercontent.com/IBM/causallib/master/causallib/datasets/data/acic_challenge_2016/zymu_8.csv"
+  },
+  {
+    "dataset": "acic2016",
+    "path": "acic2016/zymu_9.csv",
+    "sha256": "02663b776fa87cd3d91ee7871e98c1b4d63579957b12ef9bb1ecf367b7afc366",
+    "url": "https://raw.githubusercontent.com/IBM/causallib/master/causallib/datasets/data/acic_challenge_2016/zymu_9.csv"
+  },
+  {
+    "dataset": "acic2016",
+    "path": "acic2016/zymu_10.csv",
+    "sha256": "c8ee8ca537ef4315a0ee5753bd01d792a1b3cdacb1fd69e1288b2bb89944d1b7",
+    "url": "https://raw.githubusercontent.com/IBM/causallib/master/causallib/datasets/data/acic_challenge_2016/zymu_10.csv"
+  },
+  {
+    "dataset": "csuite_backdoor",
+    "path": "csuite.zip",
+    "sha256": "53a59cbb9565969409383b24c95ff6ee0b3997061247bb038a8475111efdb99b",
+    "url": "https://github.com/microsoft/csuite/releases/download/v0.1/csuite_large_backdoor_binary_t.zip"
+  },
+  {
+    "dataset": "csuite_weak",
+    "path": "csuite-weak.zip",
+    "sha256": "ae668b02790a69261c5c28695588dcdacb557c0459e7e28a8abcb1905bcd0ab3",
+    "url": "https://github.com/microsoft/csuite/releases/download/v0.1/csuite_weak_arrows_binary_t.zip"
+  },
+  {
+    "dataset": "csuite_mixed",
+    "path": "csuite-mixed.zip",
+    "sha256": "ca9863e8ad6adcaae18ca3e881d8305cb45de2d1a1fb5ce1f3bdfe265e6a858e",
+    "url": "https://github.com/microsoft/csuite/releases/download/v0.1/csuite_mixed_confounding.zip"
+  },
+  {
+    "dataset": "twins_strata",
+    "path": "twins.csv",
+    "sha256": "0262c41d518c582d56591186a54455254ff641973bf627c74abdca2a89a2b9d0",
+    "url": "https://raw.githubusercontent.com/shalit-lab/Benchmarks/master/Twins/Final_data_twins.csv"
+  },
+  {
+    "dataset": "income_strata",
+    "path": "income.zip",
+    "sha256": "486c2314213a7e0847e99356a91a7b2d6b0118eb2cdcfc9c23a99fe85f2e1995",
+    "url": "https://raw.githubusercontent.com/Healthy-AI/IncomeSCM/main/samples/IncomeSCM-1.0.CATE.csv.zip"
+  },
+  {
+    "dataset": "news",
+    "path": "news.zip",
+    "sha256": "d789befee375d88fee22207dab1439b09d2656809008cca429a9fe1ee619bca0",
+    "url": "https://www.fredjo.com/files/NEWS_csv.zip"
+  }
+]

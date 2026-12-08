@@ -1,0 +1,10 @@
+# Experiment capture: Python 3.12.12, arm64 macOS, one thread per fit.
+matplotlib==3.10.9
+numpy==2.4.6
+pandas==3.0.3
+scikit-learn==1.9.0
+scipy==1.17.1
+statsmodels==0.14.6
+torch==2.12.0
+tqdm==4.68.1
+xgboost==2.1.4

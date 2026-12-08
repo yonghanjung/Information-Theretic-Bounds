@@ -1,11 +1,8 @@
 # Quickstart (CLI + Python)
 
-This page gives a 10-minute success path for new users.
+Use the CLI or Python API to fit bounds on your data. The `quick` command wraps `itbound.fit(...)`. The compatibility profile is named `mode=paper-default`.
 
-Important:
-- `quick` is an opt-in wrapper around `itbound.fit(...)`.
-- Default behavior remains paper-equivalent (`mode=paper-default`).
-- The config-based workflow (`itbound run --config ...`) is still the canonical paper workflow.
+For the arXiv v4 figures and experiments, use the [reproduction commands](../reproduction/arxiv_v4/README.md) in a source checkout. The render command uses the bundled fits. The experiment scripts refit the models and run the two-arm evaluation.
 
 ## 1) CLI quick path
 
@@ -47,8 +44,7 @@ Demo output layout:
 - Use `--no-enforce-truth-coverage` to disable this visualization aid.
 - Use `--eval-points` (for example `240`) to evaluate/render fewer points and reduce plot spikiness in demos.
 
-README includes a toy-demo GIF preview at `docs/media/quick-demo-v5.gif`.
-Rebuild it with:
+See the [toy-demo GIF](media/quick-demo-v5.gif). To rebuild it, run
 
 ```bash
 bash scripts/demo/make_quick_demo.sh
@@ -69,7 +65,7 @@ python -m itbound standard \
 Aggregation modes:
 - `paper_adaptive_k` (default)
 - `fixed_k_endpoint` (use `--fixed-k`)
-- `tight_kth` (experiment-style tight-kth order-statistics)
+- `tight_kth` (legacy order-statistic wrapper)
   - default divergence set is `KL,JS,Hellinger,TV,Chi2`
   - override with subset via `--divergences` (example: `KL,TV`)
 
@@ -121,9 +117,9 @@ res.save("/tmp/itbound_quick_py")
 - `width = upper - lower` reflects residual uncertainty under allowed confounding.
 - `claims.json` and `claims.md` summarize robust statements derived only from the bounds.
 
-## 6) Paper workflow (unchanged)
+## 6) Fit from a config file
 
-Use this for config-driven reproduction and paper-equivalent workflows:
+Fit bounds on your own data using a config file.
 
 ```bash
 python -m itbound run --config docs/cli-config.example.yaml
